@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: bookStore
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bookstore}
+    username: ${DB_USERNAME:bookstore}
+    password: ${DB_PASSWORD:bookstore}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:bookstore-super-secret-key-that-is-at-least-256-bits-long-for-security}
+    expiration-ms: ${JWT_EXPIRATION:86400000}  # 24 hours
+
+logging:
+  level:
+    com.faisal.bookStore: INFO
+    org.springframework.security: WARN
